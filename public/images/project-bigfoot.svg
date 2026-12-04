@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#15803d"/>
+      <stop offset="1" stop-color="#04170c"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#g)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <text x="400" y="220" font-family="Arial Black, sans-serif" font-size="56" fill="#ffffff" text-anchor="middle" letter-spacing="2">PROJECT BIGFOOT</text>
+  <text x="400" y="260" font-family="Consolas, monospace" font-size="16" fill="#86efac" text-anchor="middle" letter-spacing="6">UNITY 3D · EXPLORACIÓN</text>
+</svg>
