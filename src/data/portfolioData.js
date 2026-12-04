@@ -8,13 +8,13 @@ export const identity = {
   name: 'STEVE VIDAL',
   role: 'DISEÑADOR Y DESARROLLADOR DE VIDEOJUEGOS',
   bio: 'Desarrollador de videojuegos enfocado en crear mecánicas sólidas, experiencias multijugador y atmósferas visuales memorables en Unity y Unreal Engine.',
-  email: 'steve.vidal.dev@gmail.com',
+  email: 'stevenvidalechevarria10@gmail.com',
   availability: {
     label: 'Disponible para proyectos',
     detail: 'Remoto / Híbrido',
   },
   stats: [
-    { label: 'AÑOS CREANDO', value: '2+' },
+    { label: 'AÑOS CREANDO', value: '3' },
     { label: 'PROYECTOS', value: '8+' },
   ],
 }
@@ -59,6 +59,12 @@ export const skills = [
     description:
       'Blockout, ritmo espacial, guiado visual y narrativa ambiental en escenarios 3D y 2.5D.',
     icon: 'LVL',
+  },
+  {
+    title: 'Modelado y Animación 3D (3ds Max)',
+    description:
+      'Modelado de props y entornos, rigging y animación en 3ds Max para assets jugables.',
+    icon: '3D',
   },
   {
     title: 'UI / UX para Juegos',
@@ -275,21 +281,3 @@ export const terminal = {
     { cmd: './status', out: '✓ Wiped Out? (Multiplayer) activo' },
   ],
 }
-
-export const floatingCode = [
-  'void Update()',
-  'NavMeshAgent',
-  'NetworkBehaviour',
-  'Shader.SetFloat()',
-  'transform.Translate()',
-  'OnTriggerEnter()',
-  'Rigidbody.AddForce()',
-  'Blend Tree',
-  'Behavior Tree',
-  'PawnSensing',
-  'AnimMontage',
-  'PhotonNetwork.Connect()',
-  'Destroy(gameObject)',
-  'Instantiate(prefab)',
-  'Vector3.Lerp()',
-]

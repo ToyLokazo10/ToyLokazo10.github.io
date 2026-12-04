@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import FloatingCode from './components/FloatingCode.jsx'
+import TopoRadar from './components/TopoRadar.jsx'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
@@ -8,14 +7,12 @@ import Projects from './components/Projects.jsx'
 import Contact from './components/Contact.jsx'
 
 export default function App() {
-  const [animated, setAnimated] = useState(true)
-
   return (
     <div className="relative min-h-screen overflow-x-hidden">
-      <FloatingCode animated={animated} />
+      <TopoRadar />
       <Navbar />
       <main className="relative z-10">
-        <Hero animated={animated} onToggle={() => setAnimated((v) => !v)} />
+        <Hero />
         <About />
         <Skills />
         <Projects />

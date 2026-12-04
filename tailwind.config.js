@@ -24,6 +24,7 @@ export default {
       animation: {
         blink: 'blink 1s step-end infinite',
         float: 'float 6s ease-in-out infinite',
+        'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
       },
       keyframes: {
         blink: {
@@ -33,6 +34,10 @@ export default {
         float: {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-10px)' },
+        },
+        pulseSoft: {
+          '0%, 100%': { opacity: '0.3', transform: 'scale(1)' },
+          '50%': { opacity: '0.9', transform: 'scale(1.15)' },
         },
       },
     },

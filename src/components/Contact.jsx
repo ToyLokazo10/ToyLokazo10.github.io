@@ -2,10 +2,7 @@ import { useState } from 'react'
 import { identity, contactLinks } from '../data/portfolioData'
 import { SectionHeading } from './About.jsx'
 
-const ORBIT_DURATION = '24s'
-
 export default function Contact() {
-  const [paused, setPaused] = useState(false)
   const [copied, setCopied] = useState(false)
   const [form, setForm] = useState({ name: '', email: '', message: '' })
 
@@ -55,16 +52,7 @@ export default function Contact() {
               </span>
             </button>
 
-            {/* Orbit */}
-            <div className="mt-12 flex flex-col items-center">
-              <Orbit links={contactLinks} paused={paused} />
-              <button
-                onClick={() => setPaused((v) => !v)}
-                className="mt-8 font-mono text-xs uppercase tracking-widest text-neutral-400 border border-neutral-700 px-4 py-2 hover:border-grove-light hover:text-grove-light transition-colors"
-              >
-                {paused ? '▶ Reanudar órbita' : '❚❚ Pausar órbita'}
-              </button>
-            </div>
+            <SocialRadio links={contactLinks} />
           </div>
 
           {/* Right: form */}
@@ -123,51 +111,41 @@ export default function Contact() {
   )
 }
 
-function Orbit({ links, paused }) {
-  const radius = 108
-  const style = {
-    animation: `orbitSpin ${ORBIT_DURATION} linear infinite`,
-    animationPlayState: paused ? 'paused' : 'running',
-  }
-
+function SocialRadio({ links }) {
   return (
-    <div className="relative w-72 h-72">
-      <style>{`@keyframes orbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
-
-      {/* Rings */}
-      <div className="absolute inset-0 rounded-full border border-neutral-800" />
-      <div className="absolute inset-8 rounded-full border border-neutral-800/60" />
-      <div className="absolute inset-16 rounded-full border border-grove/30" />
-
-      {/* Center */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        <span className="font-gothic text-4xl text-gold select-none">TL</span>
-      </div>
-
-      {/* Orbit items */}
-      <div className="absolute inset-0" style={style}>
+    <div className="mt-10">
+      <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-600 mb-3">
+        ▸ Emisoras / Enlaces
+      </p>
+      <div className="space-y-2">
         {links.map((link, i) => {
-          const angle = (360 / links.length) * i
+          const gold = i % 2 === 1
           return (
-            <div
+            <a
               key={link.id}
-              className="absolute left-1/2 top-1/2"
-              style={{ transform: `rotate(${angle}deg) translateX(${radius}px) rotate(${-angle}deg)` }}
+              href={link.url}
+              target="_blank"
+              rel="noreferrer"
+              className={`group flex items-center gap-4 border-l-4 px-4 py-3 bg-neutral-900/50 hover:bg-neutral-900 transition-all ${
+                gold
+                  ? 'border-gold/50 hover:border-gold'
+                  : 'border-grove/50 hover:border-grove-light'
+              }`}
             >
-              <a
-                href={link.url}
-                target="_blank"
-                rel="noreferrer"
-                className="block -translate-x-1/2 -translate-y-1/2"
+              <span className="font-mono text-xs text-neutral-600 group-hover:text-neutral-400 transition-colors">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span className="flex-1 font-display text-lg tracking-widest text-neutral-300 group-hover:text-white transition-colors">
+                {link.label}
+              </span>
+              <span
+                className={`font-mono text-xs transition-colors ${
+                  gold ? 'text-gold' : 'text-grove-light'
+                }`}
               >
-                <span
-                  className="block w-14 h-14 rounded-full border border-grove/50 bg-neutral-900/90 flex items-center justify-center font-mono text-[9px] text-neutral-200 hover:border-gold hover:text-gold hover:bg-neutral-900 transition-colors text-center leading-tight px-1"
-                  style={{ animation: `orbitSpin ${ORBIT_DURATION} linear infinite reverse`, animationPlayState: paused ? 'paused' : 'running' }}
-                >
-                  {link.label}
-                </span>
-              </a>
-            </div>
+                {gold ? '◆' : '►'}
+              </span>
+            </a>
           )
         })}
       </div>

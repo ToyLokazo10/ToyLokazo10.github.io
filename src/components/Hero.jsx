@@ -1,7 +1,7 @@
 import { identity, projects, featuredProjectId } from '../data/portfolioData'
 import ProjectImage from './ProjectImage.jsx'
 
-export default function Hero({ animated, onToggle }) {
+export default function Hero() {
   const featured = projects.find((p) => p.id === featuredProjectId) || projects[0]
 
   return (
@@ -41,15 +41,6 @@ export default function Hero({ animated, onToggle }) {
               >
                 CONTACTAR ↗
               </a>
-              <button
-                onClick={onToggle}
-                className="inline-flex items-center gap-2 border border-neutral-700 text-neutral-400 font-mono text-xs uppercase tracking-widest px-4 py-3 hover:border-grove-light hover:text-grove-light transition-colors"
-              >
-                <span
-                  className={`inline-block h-2.5 w-2.5 ${animated ? 'bg-grove-light' : 'bg-neutral-600'}`}
-                />
-                Fondo animado {animated ? 'ON' : 'OFF'}
-              </button>
             </div>
 
             <div className="mt-10 flex gap-8">
